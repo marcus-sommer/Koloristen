@@ -11,17 +11,17 @@ export default function HomePage() {
       <section className="max-w-6xl mx-auto px-6 lg:px-12 pt-24 pb-20 flex flex-col md:flex-row items-center gap-16">
         <div className="flex-1 max-w-lg">
           <p className="font-sans text-[10px] tracking-[0.35em] uppercase text-[#8C8680] mb-6">
-            Original Paintings
+            Original Works
           </p>
           <h1 className="font-serif text-5xl lg:text-6xl leading-tight text-[#1C1C1C] mb-8">
-            Colour as a
+            A sanctuary of
             <br />
-            <em>way of seeing</em>
+            <em>Nordic dreaming</em>
           </h1>
           <p className="font-sans text-sm text-[#8C8680] leading-loose mb-10 max-w-sm">
-            Anne Luise Skovmand paints from the south of Denmark — exploring
-            portraiture and the natural world through oil, acrylic and
-            watercolour.
+            Original works by Anne Luise Skovmand — portraits, creatures,
+            and the natural world rendered in colour that feels, first,
+            and describes second.
           </p>
           <Link
             href="/works"
@@ -96,10 +96,10 @@ export default function HomePage() {
       <section className="bg-[#1C1C1C] text-[#F9F6F1] py-20">
         <div className="max-w-2xl mx-auto px-6 lg:px-12 text-center">
           <p className="font-serif text-2xl lg:text-3xl italic leading-relaxed mb-6">
-            &ldquo;Every painting begins with a single honest observation.&rdquo;
+            &ldquo;Colour is my day-long obsession, joy and torment.&rdquo;
           </p>
           <p className="font-sans text-[10px] tracking-[0.3em] uppercase text-[#8C8680]">
-            Anne Luise Skovmand
+            Claude Monet
           </p>
         </div>
       </section>

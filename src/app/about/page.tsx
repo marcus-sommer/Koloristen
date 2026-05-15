@@ -10,30 +10,9 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className="max-w-6xl mx-auto px-6 lg:px-12 py-16">
-      {/* Header */}
-      <div className="mb-16">
-        <p className="font-sans text-[10px] tracking-[0.35em] uppercase text-[#8C8680] mb-3">
-          The Artist
-        </p>
-        <h1 className="font-serif text-4xl lg:text-5xl text-[#1C1C1C]">
-          About Me
-        </h1>
-      </div>
-
       {/* Main bio section */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start mb-24">
-        <div className="relative aspect-[3/4] overflow-hidden bg-[#EDE9E3]">
-          <Image
-            src="/artworks/woman.png"
-            alt="Anne Luise Skovmand"
-            fill
-            className="object-cover"
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
-        </div>
-
-        <div className="flex flex-col gap-6 pt-4">
+      <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start mb-24">
+        <div className="flex flex-col gap-6 pt-4 flex-1">
           <h2 className="font-serif text-3xl text-[#1C1C1C]">
             Anne Luise Skovmand
           </h2>
@@ -95,6 +74,18 @@ export default function AboutPage() {
               </div>
             ))}
           </dl>
+        </div>
+
+        {/* Photo — right side */}
+        <div className="relative aspect-[3/4] overflow-hidden bg-[#EDE9E3] w-full lg:w-80 lg:shrink-0">
+          <Image
+            src="/artworks/anneluise.jpg"
+            alt="Anne Luise Skovmand"
+            fill
+            className="object-cover object-top"
+            priority
+            sizes="(max-width: 1024px) 100vw, 320px"
+          />
         </div>
       </div>
 

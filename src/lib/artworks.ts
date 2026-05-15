@@ -84,7 +84,7 @@ export const artworks: Artwork[] = [
     description:
       "A vibrant close-up study of a solitary bee, painted with scientific precision yet brimming with warmth. A small-format piece that rewards careful observation.",
     category: "Nature",
-    image: "/artworks/bee.JPG",
+    image: "/artworks/bee.jpeg",
     price: 2900,
   },
   {
