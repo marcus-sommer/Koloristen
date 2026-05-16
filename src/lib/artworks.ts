@@ -9,7 +9,8 @@ export interface Artwork {
   description: string;
   category: Category;
   image: string;
-  price: number;
+  price?: number;
+  additionalImages?: string[];
 }
 
 export const artworks: Artwork[] = [
@@ -189,6 +190,7 @@ export const artworks: Artwork[] = [
     category: "Portraits",
     image: "/artworks/p-capri.JPG",
     price: 700,
+    additionalImages: ["/artworks/p-skitse-capri.png"],
   },
   {
     slug: "daadyr-ii",
@@ -454,6 +456,7 @@ export const artworks: Artwork[] = [
     category: "Nature",
     image: "/artworks/n-fugl2.JPG",
     price: 450,
+    additionalImages: ["/artworks/p-skitse-fugl.JPG"],
   },
   {
     slug: "n-fugl-iii",
@@ -509,7 +512,6 @@ export const artworks: Artwork[] = [
     description: "A figure and bird share a moment of unlikely stillness — exploring the boundary between the human and the natural.",
     category: "Works in Progress",
     image: "/artworks/p-fugleskulder.JPG",
-    price: 650,
   },
   {
     slug: "daadyr",
@@ -520,7 +522,6 @@ export const artworks: Artwork[] = [
     description: "The fallow deer — an animal of forest edges and early mornings — in this second study, the distance between woman and animal draws closer.",
     category: "Works in Progress",
     image: "/artworks/p-daadyr.JPG",
-    price: 625,
   },
   {
     slug: "ungblond",
@@ -531,95 +532,56 @@ export const artworks: Artwork[] = [
     description: "Youth caught in paint — the particular lightness of early life, rendered in warm and open tones.",
     category: "Works in Progress",
     image: "/artworks/p-ungblond.JPG",
-    price: 550,
   },
   {
     slug: "skitse-ansigt",
-    title: "Ansigt",
+    title: "Woman with Fish",
     year: 2024,
     medium: "Sketch",
     dimensions: "—",
     description: "A face in early stages — the work in progress, the painting not yet decided.",
     category: "Works in Progress",
     image: "/artworks/n-skitse-ansigt.JPG",
-    price: 300,
-  },
-  {
-    slug: "skitse-fugl",
-    title: "Fugl (skitse)",
-    year: 2024,
-    medium: "Sketch",
-    dimensions: "—",
-    description: "A bird sketched in motion — the first notes toward a finished painting.",
-    category: "Works in Progress",
-    image: "/artworks/n-skitse-fugl2.JPG",
-    price: 300,
-  },
-  {
-    slug: "skitse-capri",
-    title: "Capri (skitse)",
-    year: 2024,
-    medium: "Sketch",
-    dimensions: "—",
-    description: "Early explorations of the Capri motif — colour and composition still being worked out.",
-    category: "Works in Progress",
-    image: "/artworks/p-skitse-capri.png",
-    price: 300,
-  },
-  {
-    slug: "skitse-fugl-p",
-    title: "Fugl (skitse)",
-    year: 2024,
-    medium: "Sketch",
-    dimensions: "—",
-    description: "A bird in pencil and wash — the beginning of a portrait series.",
-    category: "Works in Progress",
-    image: "/artworks/p-skitse-fugl.JPG",
-    price: 300,
   },
   {
     slug: "skitse-kvinde",
-    title: "Kvinde (skitse)",
+    title: "Woman",
     year: 2024,
     medium: "Sketch",
     dimensions: "—",
     description: "A figure emerging from the page — the search for a pose, a mood, a painting yet to come.",
     category: "Works in Progress",
     image: "/artworks/p-skitse-kvinde.JPG",
-    price: 300,
   },
   {
     slug: "skitse-kvinde-ii",
-    title: "Kvinde II (skitse)",
+    title: "Woman with Green Eyes",
     year: 2024,
     medium: "Sketch",
     dimensions: "—",
     description: "A second study of the same figure — a different angle, a different quality of light.",
     category: "Works in Progress",
     image: "/artworks/p-skitse-kvinde2.JPG",
-    price: 300,
   },
   {
     slug: "skitse-ungpige",
-    title: "Ung Pige (skitse)",
+    title: "Girl with Green Eyes I",
     year: 2024,
     medium: "Sketch",
     dimensions: "—",
     description: "A young face sketched with quick, sure lines — the freshness of the first impression.",
     category: "Works in Progress",
     image: "/artworks/p-skitse-ungpige.JPG",
-    price: 300,
   },
   {
     slug: "skitse-ungpigegron",
-    title: "Ung Pige i Grønt (skitse)",
+    title: "Girl with Green Eyes II",
     year: 2024,
     medium: "Sketch",
     dimensions: "—",
     description: "The same young figure, this time in green — colour introduced as the work develops.",
     category: "Works in Progress",
     image: "/artworks/p-skitse-ungpigegron.JPG",
-    price: 300,
   },
 ];
 

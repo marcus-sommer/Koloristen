@@ -96,9 +96,11 @@ function CategorySection({
             <p className="font-sans text-[10px] text-[#8C8680] tracking-[0.05em] mt-0.5">
               {work.dimensions} — {work.year}
             </p>
-            <p className="font-sans text-xs text-[#1C1C1C] mt-1">
-              DKK {work.price.toLocaleString("da-DK")}
-            </p>
+            {work.price !== undefined && (
+              <p className="font-sans text-xs text-[#1C1C1C] mt-1">
+                DKK {work.price.toLocaleString("da-DK")}
+              </p>
+            )}
           </Link>
         ))}
       </div>

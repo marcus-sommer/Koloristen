@@ -47,16 +47,29 @@ export default async function ArtworkPage({
 
       {/* Main content */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
-        {/* Image */}
-        <div className="relative aspect-[3/4] overflow-hidden bg-[#EDE9E3]">
-          <Image
-            src={artwork.image}
-            alt={artwork.title}
-            fill
-            className="object-cover"
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
+        {/* Images */}
+        <div className="flex flex-col gap-4">
+          <div className="relative aspect-[3/4] overflow-hidden bg-[#EDE9E3]">
+            <Image
+              src={artwork.image}
+              alt={artwork.title}
+              fill
+              className="object-cover"
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
+          {artwork.additionalImages?.map((img, i) => (
+            <div key={i} className="relative aspect-[3/4] overflow-hidden bg-[#EDE9E3]">
+              <Image
+                src={img}
+                alt={`${artwork.title} — study ${i + 1}`}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </div>
+          ))}
         </div>
 
         {/* Details */}
@@ -91,24 +104,31 @@ export default async function ArtworkPage({
             {artwork.description}
           </p>
 
-          {/* Price & CTA */}
-          <div className="flex items-end gap-8 mb-6">
-            <div>
-              <p className="font-sans text-[9px] tracking-[0.25em] uppercase text-[#8C8680] mb-1">
-                Price
-              </p>
-              <p className="font-serif text-3xl text-[#1C1C1C]">
-                DKK {artwork.price.toLocaleString("da-DK")}
-              </p>
-            </div>
-          </div>
-
-          <a
-            href="#"
-            className="inline-block w-full text-center font-sans text-[10px] tracking-[0.3em] uppercase bg-[#1C1C1C] text-[#F9F6F1] px-8 py-4 hover:bg-[#8C8680] transition-colors duration-300 cursor-pointer"
-          >
-            Buy Now
-          </a>
+          {artwork.price !== undefined ? (
+            <>
+              {/* Price & CTA */}
+              <div className="flex items-end gap-8 mb-6">
+                <div>
+                  <p className="font-sans text-[9px] tracking-[0.25em] uppercase text-[#8C8680] mb-1">
+                    Price
+                  </p>
+                  <p className="font-serif text-3xl text-[#1C1C1C]">
+                    DKK {artwork.price.toLocaleString("da-DK")}
+                  </p>
+                </div>
+              </div>
+              <a
+                href="#"
+                className="inline-block w-full text-center font-sans text-[10px] tracking-[0.3em] uppercase bg-[#1C1C1C] text-[#F9F6F1] px-8 py-4 hover:bg-[#8C8680] transition-colors duration-300 cursor-pointer"
+              >
+                Buy Now
+              </a>
+            </>
+          ) : (
+            <p className="font-sans text-xs text-[#8C8680] italic">
+              This work is in progress — contact for availability.
+            </p>
+          )}
 
           <p className="font-sans text-[10px] text-[#8C8680] text-center mt-3">
             Enquiries:{" "}
@@ -153,9 +173,11 @@ export default async function ArtworkPage({
                 <p className="font-serif text-sm text-[#1C1C1C] group-hover:text-[#8C8680] transition-colors duration-300">
                   {rel.title}
                 </p>
-                <p className="font-sans text-[10px] text-[#8C8680] mt-0.5">
-                  DKK {rel.price.toLocaleString("da-DK")}
-                </p>
+                {rel.price !== undefined && (
+                  <p className="font-sans text-[10px] text-[#8C8680] mt-0.5">
+                    DKK {rel.price.toLocaleString("da-DK")}
+                  </p>
+                )}
               </Link>
             ))}
           </div>
