@@ -11,6 +11,7 @@ export const metadata = {
 export default function WorksPage() {
   const portraits = getArtworksByCategory("Portraits");
   const nature = getArtworksByCategory("Nature");
+  const wip = getArtworksByCategory("Works in Progress");
 
   return (
     <div className="max-w-6xl mx-auto px-6 lg:px-12 py-16">
@@ -34,6 +35,12 @@ export default function WorksPage() {
 
       {/* Nature */}
       <CategorySection title="Nature" works={nature} />
+
+      {/* Divider */}
+      <div className="border-t border-[#E2DDD8] my-16" />
+
+      {/* Works in Progress */}
+      <CategorySection title="Works in Progress" works={wip} note="These sketches and studies offer a glimpse into the creative process — works still finding their final form." />
     </div>
   );
 }
@@ -41,18 +48,26 @@ export default function WorksPage() {
 function CategorySection({
   title,
   works,
+  note,
 }: {
   title: string;
   works: typeof artworks;
+  note?: string;
 }) {
   return (
     <section>
-      <div className="flex items-baseline gap-4 mb-10">
+      <div className="flex items-baseline gap-4 mb-3">
         <h2 className="font-serif text-2xl text-[#1C1C1C]">{title}</h2>
         <span className="font-sans text-[10px] tracking-[0.2em] uppercase text-[#8C8680]">
           {works.length} works
         </span>
       </div>
+      {note && (
+        <p className="font-sans text-xs text-[#8C8680] leading-relaxed mb-10 max-w-lg">
+          {note}
+        </p>
+      )}
+      {!note && <div className="mb-10" />}
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
         {works.map((work) => (
